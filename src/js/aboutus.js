@@ -13,35 +13,25 @@
  */
 const serviceSlidesData = [
   {
-    icon: `<i class="icon bx bxs-car display-6"></i>`,
-    title: `Engine Diagnostics`,
-    body: `Our advanced diagnostic tools allow us to accurately identify engine issues and get your vehicle back to peak performance quickly and efficiently.`,
+    icon: `<i class="bx bxs-dashboard display-6"></i>`,
+    title: `Interior`,
+    body: `Deep clean your vehicle's interior including seats, carpets, and trim with professional-grade equipment and eco-friendly products.`,
   },
   {
-    icon: `<i class="bx bxs-battery"></i>`,
-    title: `Battery & Electrical`,
-    body: `From battery replacements to complex electrical system repairs, we ensure your car’s power systems are reliable and functioning properly.`,
+    icon: `<i class="bx bx-water display-6"></i>`,
+    title: `Exterior`,
+    body: `Restore your vehicle's shine with hand wash, clay bar treatment, and protective sealant to maintain a pristine finish.`,
   },
   {
-    icon: `<i class="icon bx bxs-car display-6"></i>`,
-    title: `Brake Services`,
-    body: `Keep your vehicle safe on the road with our brake inspections, pad replacements, and full brake system repairs handled by certified technicians.`,
+    icon: `<i class="bx bxs-car display-6"></i>`,
+    title: `Full`,
+    body: `Complete mobile detailing service combining thorough interior cleaning and exterior restoration for a like-new appearance.`,
   },
   {
-    icon: `<i class="icon bx bxs-car display-6"></i>`,
-    title: `Oil & Fluid Change`,
-    body: `Regular maintenance keeps your engine running smoothly. We provide oil, coolant, transmission, and other fluid services to extend the life of your car.`,
-  },
-  {
-    icon: `<i class="icon bx bxs-car display-6"></i>`,
-    title: `Suspension & Steering`,
-    body: `From shocks and struts to steering components, we ensure your vehicle handles safely and comfortably in every driving condition.`,
-  },
-  {
-    icon: `<i class="icon bx bxs-car display-6"></i>`,
-    title: `Preventive Maintenance`,
-    body: `Our preventive maintenance services help detect potential problems early, saving you time and money while keeping your car reliable year-round.`,
-  },
+    icon: `<i class="bx bx-calendar-check display-6"></i>`,
+    title: `Monthly`,
+    body: `Recurring maintenance plan to keep your vehicle looking showroom-ready with regular professional detailing visits.`,
+  }
 ];
 
 /**
