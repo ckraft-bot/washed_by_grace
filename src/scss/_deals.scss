@@ -1,6 +1,30 @@
 // import partials ---
 @use "./variables" as v;
 
+.deals-grid {
+  width: 100%;
+}
+
+.deals-grid-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.deals-grid-item {
+  list-style: none;
+}
+
 .ag-courses_item {
   overflow: hidden;
   position: relative;
@@ -37,26 +61,29 @@
   transition: v.$transition;
 }
 
-.glide-deals li.glide__slide:nth-child(2n)>.ag-courses_item>.ag-courses-item_bg {
+.deals-grid-list li:nth-child(2n)>.ag-courses_item>.ag-courses-item_bg {
   background-color: #3ecd5e;
 }
 
-.glide-deals li.glide__slide:nth-child(3n)>.ag-courses_item>.ag-courses-item_bg {
+.deals-grid-list li:nth-child(3n)>.ag-courses_item>.ag-courses-item_bg {
   background-color: #e44002;
 }
 
-.glide-deals li.glide__slide:nth-child(4n)>.ag-courses_item>.ag-courses-item_bg {
+.deals-grid-list li:nth-child(4n)>.ag-courses_item>.ag-courses-item_bg {
   background-color: #952aff;
 }
 
-.glide-deals li.glide__slide:nth-child(5n)>.ag-courses_item>.ag-courses-item_bg {
+.deals-grid-list li:nth-child(5n)>.ag-courses_item>.ag-courses-item_bg {
   background-color: #cd3e94;
 }
 
-.glide-deals li.glide__slide:nth-child(6n)>.ag-courses_item>.ag-courses-item_bg {
+.deals-grid-list li:nth-child(6n)>.ag-courses_item>.ag-courses-item_bg {
   background-color: #4c49ea;
 }
 
+.deals-grid-list li:nth-child(7n)>.ag-courses_item>.ag-courses-item_bg {
+  background-color: #00bcd4;
+}
 
 //////////////////////////////////////////
 .alert-heading:hover {

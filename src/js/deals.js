@@ -59,39 +59,38 @@ if (alertBoxesElement) alertBoxesElement.innerHTML = generateAlertBoxHtml(alertB
 const dealsSlidesData = [
   {
     icon: `<i class="icon bx bxs-car display-6"></i>`,
-    title: `Oil Change Special - Only $29.99`,
-    body: `Keep your engine running smoothly! Get a full synthetic oil change today at a special price. Hurry, limited time offer!`,
-    price: 29.99,
+    title: `SEDAN / COUPE`,
+    body: `Interior: $130 | Exterior: $100 | Full: $200 | Monthly: $120`,
   },
   {
     icon: `<i class="icon bx bxs-car display-6"></i>`,
-    title: `Brake Inspection & Pad Replacement - $89.99`,
-    body: `Ensure your safety on the road! Get a complete brake inspection and pad replacement for a discounted price.`,
-    price: 89.99,
+    title: `2-ROW SUV`,
+    body: `Interior: $150 | Exterior: $110 | Full: $220 | Monthly: $135`,
   },
   {
     icon: `<i class="icon bx bxs-car display-6"></i>`,
-    title: `Tire Rotation & Balance - $39.99`,
-    body: `Extend the life of your tires and improve handling with our tire rotation and balance service. Limited time offer!`,
-    price: 39.99,
+    title: `3-ROW SUV`,
+    body: `Interior: $170 | Exterior: $120 | Full: $240 | Monthly: $150`,
   },
   {
     icon: `<i class="icon bx bxs-car display-6"></i>`,
-    title: `Full Vehicle Diagnostic - $49.99`,
-    body: `Check your car for hidden issues! Our full diagnostic service will ensure your vehicle runs at its best.`,
-    price: 49.99,
-  },
-  {
-    icon: `<i class="icon bx bxs-battery display-6"></i>`,
-    title: `Battery Check & Replacement - $69.99`,
-    body: `Don't get stranded! Get a battery inspection and replacement at a special discounted price.`,
-    price: 69.99,
+    title: `SMALL TRUCK`,
+    body: `Interior: $160 | Exterior: $130 | Full: $250 | Monthly: $155`,
   },
   {
     icon: `<i class="icon bx bxs-car display-6"></i>`,
-    title: `Suspension Check & Repair - $99.99`,
-    body: `Smooth ride guaranteed! Get your suspension inspected and repaired for a limited time at this special price.`,
-    price: 99.99,
+    title: `LARGE TRUCK`,
+    body: `Interior: $170 | Exterior: $130 | Full: $260 | Monthly: $165`,
+  },
+  {
+    icon: `<i class="icon bx bxs-car display-6"></i>`,
+    title: `XL TRUCK`,
+    body: `Interior: $185 | Exterior: $140 | Full: $275 | Monthly: $175`,
+  },
+  {
+    icon: `<i class="icon bx bxs-car display-6"></i>`,
+    title: `CARGO VAN`,
+    body: `Interior: $200 | Exterior: $150 | Full: $300 | Monthly: $190`,
   },
 ];
 
@@ -107,11 +106,10 @@ const generateDealsSlidesHtml = (slidesData) => {
       icon = '',
       title = '',
       body = '',
-      price = ''
     } = sl;
 
     const output =
-      `<li class="glide__slide h-auto">` +
+      `<li class="deals-grid-item">` +
         `<div class="ag-courses_item h-100 bg-primary p-3 text-light rounded">` +
           `<div class="ag-courses-item_bg"></div>` +
           `<div class="ag-courses-item_title fs-5 fw-medium mb-2">` +
@@ -120,7 +118,6 @@ const generateDealsSlidesHtml = (slidesData) => {
           `</div>` +
           `<div class="ag-course-body">
             <p>${body}</p>
-            ${price ? `<div class="btn btn-outline-light fs-3 py-1 px-3">$ ${price.toFixed(2)}</div>` : ''}
           </div>` +
         `</div>` +
       `</li>`;
