@@ -7,18 +7,58 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
 dist
 dist-ssr
 *.local
 
-# Editor directories and files
+# Build outputs
+out/
+build/
+
+# Cache
+.cache/
+.eslintcache
+.stylelintcache
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE and editor directories
 .vscode/*
 !.vscode/extensions.json
 .idea
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# OS files
 .DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# VS Code specific
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/launch.json
+
+# IDE files
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# Misc
+.turbo
+*.pem
