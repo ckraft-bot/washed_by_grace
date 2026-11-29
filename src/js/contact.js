@@ -4,6 +4,8 @@
  *  update the store status in real-time, and handle the contact form submission with validation.
  */
 
+// Import Bootstrap's alert component
+import "bootstrap/js/dist/alert.js";
 
 // Function to determine the store status (open or closed) based on the current date and time
 /**
@@ -12,7 +14,7 @@
  * @returns {string} The formatted store status message.
  */
 function storeStatus() {
-  const timeZone = "Asia/Karachi";
+  const timeZone = "America/New_York";
   const now = new Date();
   const localTime = new Date(now.toLocaleString("en-US", { timeZone: timeZone }));
   const options = { weekday: "long" };
@@ -30,7 +32,7 @@ function storeStatus() {
   let outputTime;
 
   if (dayOfWeek === "Saturday" || dayOfWeek === "Sunday") {
-    outputTime = '<span class="closed text-danger fw-bold">Closed</span> on weekends. See you Monday. &#128578;';
+    outputTime = '<span class="closed text-danger fw-bold">Closed</span> on weekends. See you Monday.';
   } else if (hours >= 9 && hours < 17) {
     outputTime = '<span class="open text-success fw-bold">Open</span> send me a WhatsApp.';
   } else {
@@ -55,16 +57,6 @@ updateStatusRealtime();
 // Set an interval to update the store status every 15 seconds
 setInterval(updateStatusRealtime, 15000);
 
-
-
-
-
-
-
-
-// Import Bootstrap's alert component
-import "bootstrap/js/dist/alert.js";
-
 // Define the form ID and get the form element
 const formId = 'homepage-contact-form';
 const contactForm = document.getElementById(formId);
@@ -72,6 +64,8 @@ const contactForm = document.getElementById(formId);
 if (contactForm) {
   const nameInput = document.querySelector('#' + formId + ' #contact-form-name');
   const emailInput = document.querySelector('#' + formId + ' #contact-form-email');
+  const phoneInput = document.querySelector('#' + formId + ' #contact-form-number');
+  const vehicleInput = document.querySelector('#' + formId + ' #contact-form-vehicle');
   const messageInput = document.querySelector('#' + formId + ' #contact-form-message');
 
   // Function to validate email format using a regular expression
@@ -93,10 +87,11 @@ if (contactForm) {
    * @function appendAlert
    * @description Appends an alert message to the alert placeholder.
    * @param {string} message - The alert message to display.
+   * @param {string} type - The alert type (danger, success, etc.).
    */
-  const appendAlert = message => {
+  const appendAlert = (message, type = 'danger') => {
     alertPlaceholder.innerHTML = [
-      `<div class="alert alert-danger alert-dismissible" role="alert">`,
+      `<div class="alert alert-${type} alert-dismissible" role="alert">`,
       `<div>${message}</div>`,
       '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
       '</div>'
@@ -126,7 +121,7 @@ if (contactForm) {
   }
 
   // Add an event listener for form submission
-  contactForm.addEventListener("submit", function (event) {
+  contactForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const alertDismiss = this.querySelectorAll('#' + formId + ' #errorAlerts > *');
@@ -139,11 +134,32 @@ if (contactForm) {
     if (!validateForm()) {
       return false;
     } else {
-      const receiveEmail = "saqib@saqibtech.com";
-      const subject = `[Contact-Form] ${nameInput.value}`;
-      const body = `${messageInput.value}\n\n${nameInput.value}\n${emailInput.value}`;
-      const mailtoUrl = `mailto:${encodeURIComponent(receiveEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.open(mailtoUrl);
+      const receiveEmail = "kraftops25@gmail.com";
+      
+      const formData = new FormData();
+      formData.append('name', nameInput.value);
+      formData.append('email', emailInput.value);
+      formData.append('phone', phoneInput.value || 'Not provided');
+      formData.append('vehicle', vehicleInput.value || 'Not provided');
+      formData.append('message', messageInput.value);
+
+      try {
+        // Send email using Formspree
+        const response = await fetch('https://formspree.io/f/xdkqozow', {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (response.ok) {
+          appendAlert('Email sent successfully! Thank you for reaching out.', 'success');
+          contactForm.reset();
+        } else {
+          appendAlert('Failed to send email. Please try again later.', 'danger');
+        }
+      } catch (error) {
+        console.error('Form submission error:', error);
+        appendAlert('Failed to send email. Please check your connection.', 'danger');
+      }
     }
   });
 }
