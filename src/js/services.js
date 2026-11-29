@@ -1,5 +1,5 @@
 /**
- * @file deals.js
+ * @file services.js
  * @description This file sets up the alert boxes and deals slides for the webpage,
  *  generating HTML content dynamically based on predefined data.
  */

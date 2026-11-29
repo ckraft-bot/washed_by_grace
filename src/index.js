@@ -17,9 +17,9 @@ import "boxicons/css/boxicons.css"
 
 // Sections
 import "./js/header.js"
-import "./js/deals.js"
-import "./js/whyus.js"
+import "./js/services.js"
 import "./js/aboutus.js"
+import "./js/serviceareas.js"
 import "./js/testimonials.js"
 import "./js/contact.js"
 import "./js/footer.js"

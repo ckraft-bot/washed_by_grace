@@ -9,13 +9,13 @@
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <title>
-      Precision Auto Care - Reliable Auto Repair You Can Trust
+      Washed By Grace Mobile Detailing LLC - Reliable Auto Repair You Can Trust
     </title>
     <meta
       name="description"
-      content="At Precision Auto Care, we specialize in keeping your vehicle in peak condition. From routine maintenance to complex repairs, our certified technicians provide fast, reliable service at competitive prices. Quality, trust, and customer satisfaction are our top priorities."
+      content="At Washed By Grace Mobile Detailing LLC, we specialize in keeping your vehicle in peak condition. From routine maintenance to complex repairs, our certified technicians provide fast, reliable service at competitive prices. Quality, trust, and customer satisfaction are our top priorities."
     />
-    <meta itemprop="image" content="https://saqibtech.com/web-app-manifest-512x512.png" />
+    <meta itemprop="image" content="https://kraftops.com//web-app-manifest-512x512.png" />
 		<link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
 		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 		<link
@@ -38,6 +38,7 @@
 		<meta name="apple-mobile-web-app-status-bar-style" content="white" />
 		<link rel="manifest" href="/site.webmanifest" />
     <link rel="stylesheet" href="./src/css/preloader.min.css" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
     <link
       rel="preload"
       href="/src/assets/media/header-bg-mobile.webp"
@@ -119,17 +120,17 @@
                 >
               </li>
               <li class="menu-item">
-                <a class="nav-link" href="#deals"
-                  ><i class="bx bxs-gift"></i> Services</a
-                >
-              </li>
-              <li class="menu-item">
                 <a class="nav-link" href="#about"
                   ><i class="bx bxs-info-circle"></i> About Us</a
                 >
               </li>
               <li class="menu-item">
-                <a class="nav-link" href="#whyus"
+                <a class="nav-link" href="#deals"
+                  ><i class="bx bxs-gift"></i> Services</a
+                >
+              </li>
+              <li class="menu-item">
+                <a class="nav-link" href="#serviceareas"
                   ><i class="bx bxs-wrench"></i> Service Areas</a
                 >
               </li>
@@ -162,18 +163,18 @@
                     Your Neighborhood Car Detailing Expert
                   </h1>
                   <p class="text-light fw-medium">
-                    tagline
+                    Driven by faith, detailed with care
                   </p>
                 </div>
                 <div class="home-phone-container">
                   <a
                     class="home-phone fs-5 text-end fw-medium text-light"
-                    href="tel:+1 xxx-xxx-xxxx"
+                    href="tel:+1 615-815-9980"
                   >
                     <i
                       class="p-3 me-2 btn btn-lg btn-outline-light rounded-pill bx bxs-phone-call"
                     ></i>
-                    +1-xxx-xxxxxxx
+                    +1 615-815-9980
                   </a>
                 </div>
                 <div class="my-4">
@@ -199,6 +200,12 @@
             <p class="section-copy my-4 text-center text-md-start">
               At Washed By Grace Mobile Detailing LLC, we specialize in keeping your vehicle in pristine condition. From thorough interior deep cleaning to expert exterior restoration, our professional detailers provide meticulous service using premium eco-friendly products. Quality, attention to detail, and customer satisfaction are our top priorities.
             </p>
+
+            <!-- Counter Boxes Setup JS -->
+            <div
+              id="counter-boxes"
+              class="counter-box my-4 fw-medium text-center row row-gap-3"
+            ></div>
 
             <div class="services-container position-relative my-4">
               <div class="glide-services">
@@ -261,19 +268,15 @@
           </div>
         </section>
 
-        <section id="whyus" class="whyus section">
+        <section id="serviceareas" class="serviceareas section">
           <div class="container">
             <div class="heading-container text-primary">
               <h2 class="section-heading">
-                <i class="bx bxs-wrench"></i> Why Choose Us
+                <i class="bx bxs-wrench"></i> Service Areas
               </h2>
             </div>
 
-            <!-- Stats Counter Setup JS -->
-            <div
-              id="counter-boxes"
-              class="counter-box my-4 fw-medium text-center row row-gap-3"
-            ></div>
+            <div id="service-map" style="height: 500px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 2rem;"></div>
 
             <div id="reason-boxes" class="row g-2"></div>
           </div>
@@ -342,16 +345,8 @@
                   class="contact-icon-list-items mb-5 fw-medium list-unstyled"
                 >
                   <li class="contact-icon-list-item mb-4">
-                    <a
-                      href="https://wa.me/+923006412193"
-                      target="_blank"
-                      rel="nofollow"
-                    >
-                    <i class="bx bxl-whatsapp"></i> +92-300-6412193</a>
-                  </li>
-                  <li class="contact-icon-list-item mb-4">
-                    <a href="mailto:saqib@saqibtech.com">
-                      <i class="bx bxs-envelope"></i> saqib@saqibtech.com
+                    <a href="mailto:Wbgmobiledetailing@gmail.com">
+                      <i class="bx bxs-envelope"></i> Wbgmobiledetailing@gmail.com
                     </a>
                   </li>
                 </ul>
@@ -512,8 +507,8 @@
                 width="500"
                 height="500"
                 src=""
-                title="Precision Auto Care Location Map"
-                aria-label="Precision Auto Care Location Map"
+                title="Washed By Grace Mobile Detailing LLC Location Map"
+                aria-label="Washed By Grace Mobile Detailing LLC Location Map"
               ></iframe>
             </div> -->
           </div>
@@ -536,9 +531,10 @@
             <ul
               class="d-flex flex-wrap list-unstyled m-0 justify-content-around"
             >
+              <!-- facebook -->
               <li>
                 <a
-                  href="https://facebook.com/saqibislam"
+                  href="https://www.facebook.com/people/WBG-Mobile-Detailing-LLC/61587121353474/"
                   target="_blank"
                   rel="nofollow"
                   title="Facebook Page"
@@ -546,23 +542,15 @@
                   <i class="btn btn-info rounded-pill p-2 bx bxl-facebook"></i>
                 </a>
               </li>
+              <!-- email -->
               <li>
-                <a
-                  href="https://wa.me/+923006412193"
-                  target="_blank"
-                  rel="nofollow"
-                  title="WhatsApp Number"
-                >
-                  <i class="btn btn-info rounded-pill p-2 bx bxl-whatsapp"></i>
-                </a>
-              </li>
-              <li>
-                <a href="mailto:saqib@saqibtech.com" title="Email Us!">
+                <a href="mailto:Wbgmobiledetailing@gmail.com" title="Email Us!">
                   <i class="btn btn-info rounded-pill p-2 bx bxl-gmail"></i>
                 </a>
               </li>
+              <!-- phone -->
               <li>
-                <a href="tel:+923006412193" title="Call Us!">
+                <a href="tel:+1 615-815-9980" title="Call Us!">
                   <i class="btn btn-info rounded-pill p-2 bx bx-phone"></i>
                 </a>
               </li>
@@ -571,15 +559,15 @@
 
           <div class="col-lg-4">
             <div class="text-lg-end text-center">
-              <p class="m-0">Copyright &copy; 2023 - <span id="year">2026</span></p>
-              <p>Precision Auto Care</p>
+              <p class="m-0">Copyright &copy; 2026 - <span id="year">2027</span></p>
+              <p>Washed By Grace Mobile Detailing LLC</p>
               <p class="powered m-0">
                 Designed by
                 <a
                   class="text-bg-primary text-decoration-underline"
-                  href="https://saqibtech.com"
+                  href="https://kraftops.com/"
                   target="_blank"
-                  title="Saqib Islam - UI/UX Desginer & Full Stack Developer"
+                  title="Claire Kraft - Developer"
                   >KraftOps LLC</a
                 >
               </p>
